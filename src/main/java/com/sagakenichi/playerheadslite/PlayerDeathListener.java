@@ -69,16 +69,8 @@ public final class PlayerDeathListener implements Listener {
             return;
         }
 
-        double chancePercent = Math.max(
-                0.0D,
-                Math.min(
-                        100.0D,
-                        plugin.getConfig().getDouble(
-                                "death-drop.chance-percent",
-                                100.0D
-                        )
-                )
-        );
+        double chancePercent = DropChance.normalize(plugin.getConfig().getDouble(
+                "death-drop.chance-percent", 100.0D));
 
         if (chancePercent <= 0.0D) {
             return;
